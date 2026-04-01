@@ -1,0 +1,5 @@
+MODEL_PATH = "./esg_bert_model"
+MAX_LEN = 128
+BATCH_SIZE = 16
+LEARNING_RATE = 2e-5
+EPOCHS = 3

@@ -1,0 +1,18 @@
+File: 2024-03-29：达仁堂：达仁堂2023年年度报告.jsonl
+Total_words: 92211.000000
+ESG_intensity: 0.001247
+E_intensity: 0.000000
+S_intensity: 0.000781
+G_intensity: 0.000466
+Greenwashing: 0.000000
+ESG_risk: 0.000065
+----------------------------------------
+File: 2025-03-30：达仁堂：达仁堂2024年年度报告.jsonl
+Total_words: 100642.000000
+ESG_intensity: 0.001113
+E_intensity: 0.000000
+S_intensity: 0.000696
+G_intensity: 0.000417
+Greenwashing: 0.009434
+ESG_risk: 0.000060
+----------------------------------------

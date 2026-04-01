@@ -1,0 +1,60 @@
+/agents
+	__init__.py: 空包装
+	/LLM_agent
+		__init__.py: 空包装
+		moonshot_agent.py: 统合该agent所有板块的总流程管理文件
+		chunk_filter.py: 对已分chunk后的的文档，分批次访问moonshot判定是否为ESG相关，并生成jsonl存储相关段落
+		chunk_transformer.py: 对预处理的文档进行chunk处理并另做存储，即限制排除原本文本中过长的部分进行标准化切割
+		error_finder.py: 不参与整体流程，是曾用于debug寻找moonshot屏蔽词的文件
+		esg_ranker.py: 对所存储的辨别为ESG相关的文本分批次访问moonshot寻求分板块分析文本生成，并进行循环压缩
+		esg_trend_analyzer.py: 对整合完的同一公司年报，分批次访问moonshot寻求时序分析文本生成，并进行循环压缩
+		moonshot_client.py: 访问moonshot并记录返回文本的工具文件
+	/NLP_agent
+		__init__.py: 空包装
+		nlp_agent.py: 统合该agent所有板块的总流程管理文件
+		frequency_computing.py: 基于E/S/G词典，针对已有word, polarity, attribute的词典进行简单指标计算
+		e_dict.txt: 根据国内文献与外文文献词典翻译结果的结合获得的词典
+		s_dict.txt: 根据国内文献与外文文献词典翻译结果的结合获得的词典
+		g_dict.txt: 根据国内文献与外文文献词典翻译结果的结合获得的词典
+	/preprocessing_agent
+		__init__.py: 空包装
+		preprocessing_agent.py: 统合该agent所有板块的总流程管理文件
+		pdf_to_json.py: 处理源文件，进行简单去噪并将pdf转换为json格式
+		json_to_jsonl.py: 处理json格式文件，进行敏感词识别屏蔽、段落拆分、metadata识别标注(标题、页码、副标题、编号)工作，并以jsonl格式输出
+	/BERT_agent
+		__init__.py: 空包装
+		dev.json: 展示了检验训练成果的数据集的存储格式
+		train.json: 展示了进行训练所需的数据集的存储格式
+		\BERT_train
+			config.py: 设置了BERT模型选择、模型训练所需的参数
+			predict.py: 赋予BERT模型根据输入数据获得polarity判断的能力
+			train.py: 令BERT模型基于输入数据训练
+			utils.py: 保存了简单的mapping变量等，兼容不同情形所需的polarity阈值
+		使用说明.txt: 记录了dev.json, train.json的数据扩充方式，铺设后续研究开展的可行途径
+
+/controller
+	main_controller.py: 调用所有agent的总控中心，运行时会向用户确认各板块的文件是否进行覆盖式写入；所有任务顺利完成后，清理所有缓存文档
+
+/data
+	/annual_reports_pdf: 年报原文件存放处，格式为pdf
+	/middle_json: preprocessing_agent的pdf_to_json结果存放处，属于所在项目中间环节
+	/processed_jsonl: preprocessing_agent的json_to_jsonl结果存放处，作为LLM的初始素材文件
+	/chunk_jsonl: LLM_agent的chunk_transformer结果存放处，属于所在项目中间环节
+	/esg_report: LLM最终生成结果存放处(已经完成循环压缩)
+	/filtered_jsonl: LLM_agent的chunk_filter结果存放处，属于所在项目中间环节
+	/new_frequency: NLP最终生成结果存放处
+
+/PolarWord2Vec
+	__init__.py: 空包装
+	train.py: word2vec一轮训练的执行文件
+	mda01-24-Word2Vec.200.15.bin: github已有的专精公司年报的中文word2vec
+	build_axis.py: 基于一轮训练结果和sentiment词典等素材，进行sentiment axis构建
+	retrain.py: 基于一轮训练结果和sentiment axis进行语义空间重构
+	tagging.py: 基于已经训练完成的语义空间，针对文本与关键词进行Polarity进行计算与mapping
+	/年报收集: 训练素材的原文件的存储文件夹
+	关键词.txt: ESG相关关键词，与NLP_agent内使用的关键词相同
+	extract_esg_context.py: 对训练素材利用关键词.txt，提取E/S/G上下文，作为word2vec训练的素材
+	esg_context_word.json: 训练素材原文件通过extract_esg_context.py后的产出结果
+
+/utils
+	ner_utils.py: 存放了替换人名的功能模块，作为避免敏感信息泄露的方式
